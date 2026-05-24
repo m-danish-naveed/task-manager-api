@@ -8,4 +8,6 @@ import java.util.List;
 
 public interface TaskRepository extends JpaRepository<Task, Long> {
     List<Task> findByUser(User user);
+    // This tells Spring Data JPA to automatically write: SELECT * FROM tasks WHERE user_id = ?
+    List<Task> findByUserId(Long userId);
 }
